@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>فرصة نجار - وظائف نجارة في جميع مدن السعودية</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f9f6f1;
+      color: #333;
+      line-height: 1.8;
+    }
+
+    /* Alert Bar */
+    .alert {
+      background-color: #6a5acd;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .alert strong {
+      color: #fffacd;
+    }
+
+    /* Header */
+    .header {
+      background-color: #8B4513;
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .logo i {
+      margin-left: 8px;
+    }
+
+    nav a {
+      color: white;
+      margin-right: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 70px 20px;
+      background: url('https://images.pexels.com/photos/7030148/pexels-photo-7030148.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center;
+      background-size: cover;
+      color: white;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    /* Jobs Preview */
+    .jobs-preview {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .jobs-preview h2 {
+      margin-bottom: 25px;
+      color: #8B4513;
+      font-size: 28px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .jobs-preview h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #6a5acd;
+      margin: 10px auto 0;
+    }
+
+    .job-card {
+      background: white;
+      padding: 25px;
+      margin: 20px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      max-width: 700px;
+      text-align: right;
+      transition: 0.3s;
+    }
+
+    .job-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .job-card h3 {
+      color: #6a5acd;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    .job-card p {
+      margin: 10px 0;
+      color: #555;
+      font-size: 16px;
+    }
+
+    .job-card i {
+      color: #8B4513;
+      margin-left: 8px;
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Search Input */
+    #searchCity {
+      width: 100%;
+      max-width: 520px;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      direction: rtl;
+      margin: 20px auto;
+    }
+
+    /* Modal (Popup) */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 6% auto;
+      padding: 35px;
+      border-radius: 14px;
+      width: 90%;
+      max-width: 520px;
+      text-align: right;
+      animation: slideDown 0.4s;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-60px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal h3 {
+      color: #8B4513;
+      margin-bottom: 25px;
+      font-size: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .modal-btns {
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    .modal-btns button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .modal-btns .cancel {
+      background: #ccc;
+      color: #333;
+      margin-left: 12px;
+    }
+
+    .modal-btns .submit {
+      background: #8B4513;
+      color: white;
+    }
+
+    /* Success Message */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 25px;
+      background: #e8f5e8;
+      border-radius: 10px;
+      color: #2e8b57;
+      margin-top: 25px;
+      font-size: 19px;
+      font-weight: bold;
+      border: 2px solid #a8d9a8;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 35px;
+      background-color: #333;
+      color: white;
+      font-size: 15px;
+    }
+
+    .footer a {
+      color: #6a5acd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer i {
+      margin: 0 5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 28px;
+      }
+      .jobs-preview h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- لافتة الرسوم -->
+  <div class="alert">
+    <i class="fas fa-exclamation-triangle"></i>
+    يُدفع مبلغ <strong>600 ريال لـ الوكيل</strong> فقط عند تأكيد التوظيف. لا رسوم على التقديم أو النشر.
+  </div>
+
+  <!-- الهيدر -->
+  <header class="header">
+    <div class="logo">
+      <i class="fas fa-hammer"></i> <span>فرصة نجار</span>
+    </div>
+    <nav>
+      <a href="#home"><i class="fas fa-home"></i> الرئيسية</a>
+      <a href="#jobs"><i class="fas fa-list"></i> الوظائف</a>
+    </nav>
+  </header>
+
+  <!-- الصفحة الرئيسية -->
+  <section id="home" class="hero">
+    <h1>وظائف نجار أثاث في جميع مدن السعودية</h1>
+    <p>صناعة وتركيب أبواب، شبابيك، وخزائن – بسهولة وأمان</p>
+  </section>
+
+  <!-- عرض الوظائف في جميع المدن -->
+  <section id="jobs" class="jobs-preview">
+    <h2>الوظائف المتاحة</h2>
+    <p style="max-width: 750px; margin: 20px auto; color: #555; font-size: 17px;">
+      <i class="fas fa-chair"></i> 
+      فرص عمل فورية لـ <strong>نجار أثاث محترف</strong> في جميع مناطق المملكة.  
+      المطلوب: خبرة في صناعة وتركيب <strong>الأبواب، الشبابيك، الخزائن، والأثاث المنزلي</strong>.
+    </p>
+
+    <!-- مربع البحث -->
+    <input type="text" id="searchCity" placeholder="ابحث عن مدينة... مثال: جدة، الرياض، الدمام"
+           onkeyup="searchJobs()">
+
+    <!-- قائمة الوظائف -->
+    <div id="jobsList">
+      <!-- سيتم تعبئتها بالكود -->
+    </div>
+  </section>
+
+  <!-- نافذة التقديم (Modal) -->
+  <div id="applyModal" class="modal">
+    <div class="modal-content">
+      <h3><i class="fas fa-edit"></i> تقديم الطلب</h3>
+      <form id="applyForm">
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> الاسم الكامل</label>
+          <input type="text" placeholder="أدخل الاسم الكامل" required />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-map-marker-alt"></i> العنوان في المملكة العربية السعودية</label>
+          <input type="text" placeholder="مثال: جدة، حي الروضة، شارع الملك فهد" required />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-passport"></i> رفع صورة الجواز</label>
+          <input type="file" accept="image/*,application/pdf" required />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-id-card"></i> رفع صورة الهوية</label>
+          <input type="file" accept="image/*,application/pdf" required />
+        </div>
+
+        <div class="modal-btns">
+          <button type="button" class="cancel" onclick="closeModal()">
+            <i class="fas fa-times"></i> إلغاء
+          </button>
+          <button type="button" class="submit" onclick="submitForm()">
+            <i class="fas fa-paper-plane"></i> إرسال الطلب
+          </button>
+        </div>
+      </form>
+
+      <!-- رسالة النجاح -->
+      <div id="successMessage" class="success-message">
+        <i class="fas fa-check-circle"></i><br>
+        تم التقديم بنجاح!<br>
+        <strong>الرجاء التوجه إلى الوكيل لإكمال الإجراءات.</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- الفوتر -->
+  <footer class="footer">
+    <p><i class="fas fa-copyright"></i> 2025 فرصة نجار. جميع الحقوق محفوظة.</p>
+    <p><i class="fas fa-phone"></i> الدعم: <a href="tel:+966500000000"><i class="fab fa-whatsapp"></i> +966 50 000 0000</a></p>
+    <p><strong><i class="fas fa-exclamation-triangle"></i> يُدفع 600 ريال للوكيل فقط عند التوظيف.</strong></p>
+  </footer>
+
+  <script>
+    // بيانات الوظائف - نجار أثاث في جميع المدن
+    const jobsData = [
+      { city: "الرياض", salary: "5000 - 6000", housing: "نعم", food: "أحيانًا", exp: "3+ سنوات" },
+      { city: "جدة", salary: "4800 - 5800", housing: "نعم", food: "نعم", exp: "3+ سنوات" },
+      { city: "الدمام", salary: "4700 - 5500", housing: "نعم", food: "لا", exp: "3+ سنوات" },
+      { city: "مكة المكرمة", salary: "4500 - 5200", housing: "نعم", food: "نعم", exp: "سنتان+" },
+      { city: "المدينة المنورة", salary: "4400 - 5000", housing: "نعم", food: "لا", exp: "سنتان+" },
+      { city: "تبوك", salary: "4200 - 4800", housing: "أحيانًا", food: "لا", exp: "سنتان+" },
+      { city: "أبها", salary: "4300 - 5000", housing: "نعم", food: "نعم", exp: "3+ سنوات" },
+      { city: "القطيف", salary: "4600 - 5300", housing: "لا", food: "نعم", exp: "4+ سنوات" },
+      { city: "خميس مشيط", salary: "4000 - 4600", housing: "نعم", food: "نعم", exp: "سنتان+" },
+      { city: "الباحة", salary: "3900 - 4400", housing: "لا", food: "لا", exp: "سنة+" },
+      { city: "حائل", salary: "4100 - 4800", housing: "نعم", food: "لا", exp: "3+ سنوات" },
+      { city: "الجبيل", salary: "4900 - 5600", housing: "لا", food: "نعم", exp: "4+ سنوات" },
+      { city: "ينبع", salary: "4400 - 5000", housing: "نعم", food: "نعم", exp: "3+ سنوات" },
+      { city: "القصيم", salary: "4200 - 4900", housing: "نعم", food: "لا", exp: "3+ سنوات" },
+      { city: "سكاكا", salary: "4000 - 4500", housing: "أحيانًا", food: "لا", exp: "سنتان+" },
+      { city: "نجران", salary: "4100 - 4700", housing: "نعم", food: "نعم", exp: "سنتان+" },
+      { city: "الحفر بالباطن", salary: "4300 - 5000", housing: "لا", food: "نعم", exp: "3+ سنوات" },
+      { city: "بيشة", salary: "3900 - 4300", housing: "نعم", food: "لا", exp: "سنة+" },
+      { city: "الظهران", salary: "5200 - 6200", housing: "نعم", food: "نعم", exp: "4+ سنوات" },
+      { city: "الدوادمي", salary: "4000 - 4500", housing: "نعم", food: "لا", exp: "سنتان+" }
+    ];
+
+    // عرض الوظائف
+    function displayJobs(jobs) {
+      const container = document.getElementById("jobsList");
+      container.innerHTML = "";
+      if (jobs.length === 0) {
+        container.innerHTML = "<p style='color: #888; font-size: 18px; margin: 30px;'>لا توجد وظائف في هذه المدينة.</p>";
+        return;
+      }
+      jobs.forEach(job => {
+        const card = document.createElement("div");
+        card.className = "job-card";
+        card.innerHTML = `
+          <h3><i class="fas fa-chair"></i> نجار أثاث – ${job.city}</h3>
+          <p><i class="fas fa-info-circle"></i> <strong>المهام</strong>: صناعة وتركيب أبواب، شبابيك، خزائن، وأثاث منزلي</p>
+          <p><i class="fas fa-money-bill-wave"></i> <strong>الراتب</strong>: ${job.salary} ريال</p>
+          <p><i class="fas fa-home"></i> <strong>السكن</strong>: ${job.housing} | 
+             <i class="fas fa-utensils"></i> <strong>الإعاشة</strong>: ${job.food}</p>
+          <p><i class="fas fa-star"></i> <strong>المطلوب</strong>: خبرة ${job.exp}</p>
+          <button class="btn-primary" onclick="openModal()">
+            <i class="fas fa-paper-plane"></i> تقديم الآن
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // بحث في المدن
+    function searchJobs() {
+      const query = document.getElementById("searchCity").value.trim().toLowerCase();
+      const filtered = query === "" 
+        ? jobsData 
+        : jobsData.filter(j => j.city.toLowerCase().includes(query));
+      displayJobs(filtered);
+    }
+
+    // نموذج التقديم
+    const modal = document.getElementById("applyModal");
+    function openModal() { modal.style.display = "block"; }
+    function closeModal() { modal.style.display = "none"; }
+
+    function submitForm() {
+      document.getElementById("applyForm").style.display = "none";
+      document.getElementById("successMessage").style.display = "block";
+      document.querySelector(".modal-btns").innerHTML = 
+        `<button class="submit" onclick="closeModal()"><i class="fas fa-check"></i> إغلاق</button>`;
+    }
+
+    // عرض كل الوظائف عند التحميل
+    window.onload = () => displayJobs(jobsData);
+
+    // إغلاق بالنقر خارج النافذة
+    window.onclick = (e) => { if (e.target === modal) closeModal(); };
+  </script>
+
+</body>
+</html>
